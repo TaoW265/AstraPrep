@@ -1,0 +1,15 @@
+*
+!.gitignore
+!README.md
+!docs/
+!docs/*.md
+!assets/
+!assets/screenshots/
+!assets/screenshots/*.png
+!assets/outputs/
+!assets/outputs/*.png
+!examples/
+!examples/*.md
+!examples/*.pdf
+!examples/*.docx
+!examples/*.pptx
