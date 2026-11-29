@@ -13,3 +13,13 @@
 !examples/*.pdf
 !examples/*.docx
 !examples/*.pptx
+!demo/
+!demo/*.md
+!astraprep_showcase/
+!astraprep_showcase/*.py
+!tests/
+!tests/*.py
+!evidence/
+!evidence/*.md
+!evidence/*.json
+!evidence/*.txt

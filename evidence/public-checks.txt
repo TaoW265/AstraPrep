@@ -1,0 +1,25 @@
+test_attribution_license_and_source_links_survive (test_artifact_audit.ArtifactTests.test_attribution_license_and_source_links_survive) ... ok
+test_both_formats_embed_identical_original_photo_bytes (test_artifact_audit.ArtifactTests.test_both_formats_embed_identical_original_photo_bytes) ... ok
+test_broken_xml_is_rejected (test_artifact_audit.ArtifactTests.test_broken_xml_is_rejected) ... ok
+test_missing_image_relationship_target_fails (test_artifact_audit.ArtifactTests.test_missing_image_relationship_target_fails) ... ok
+test_native_editable_text_and_observation_task_are_retained (test_artifact_audit.ArtifactTests.test_native_editable_text_and_observation_task_are_retained) ... ok
+test_pdfs_receive_hash_records_without_page_claims (test_artifact_audit.ArtifactTests.test_pdfs_receive_hash_records_without_page_claims) ... ok
+test_ppt_image_is_on_first_slide_only (test_artifact_audit.ArtifactTests.test_ppt_image_is_on_first_slide_only) ... ok
+test_relationship_cannot_escape_archive (test_artifact_audit.ArtifactTests.test_relationship_cannot_escape_archive) ... ok
+test_word_image_immediately_follows_correct_phase_heading (test_artifact_audit.ArtifactTests.test_word_image_immediately_follows_correct_phase_heading) ... ok
+test_backtick_fence_does_not_create_anchor (test_phase_anchors.PhaseAnchorTests.test_backtick_fence_does_not_create_anchor) ... ok
+test_canonical_and_legacy_heading_formats (test_phase_anchors.PhaseAnchorTests.test_canonical_and_legacy_heading_formats) ... ok
+test_duplicate_heading_is_ambiguous (test_phase_anchors.PhaseAnchorTests.test_duplicate_heading_is_ambiguous) ... ok
+test_duplicate_ids_are_rejected (test_phase_anchors.PhaseAnchorTests.test_duplicate_ids_are_rejected) ... ok
+test_invalid_input_is_empty (test_phase_anchors.PhaseAnchorTests.test_invalid_input_is_empty) ... ok
+test_out_of_order_phases_are_rejected (test_phase_anchors.PhaseAnchorTests.test_out_of_order_phases_are_rejected) ... ok
+test_plain_text_is_not_a_heading (test_phase_anchors.PhaseAnchorTests.test_plain_text_is_not_a_heading) ... ok
+test_same_name_requires_phase_disambiguation (test_phase_anchors.PhaseAnchorTests.test_same_name_requires_phase_disambiguation) ... ok
+test_unknown_name_is_rejected (test_phase_anchors.PhaseAnchorTests.test_unknown_name_is_rejected) ... ok
+test_unscoped_generic_heading_does_not_match (test_phase_anchors.PhaseAnchorTests.test_unscoped_generic_heading_does_not_match) ... ok
+test_wrong_duration_is_rejected (test_phase_anchors.PhaseAnchorTests.test_wrong_duration_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.028s
+
+OK

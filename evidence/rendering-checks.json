@@ -1,0 +1,49 @@
+{
+  "record_kind": "sanitized_acceptance_records",
+  "recorded_on": "2026-11-27",
+  "course": "全等三角形及其性质",
+  "class_data": "synthetic demonstration class",
+  "course_generation": {
+    "model_mode": "real model API",
+    "materials_outcome": "completed",
+    "material_stage_model_calls": 2,
+    "source_record_sha256": "1f20fd69859daa41eddf123099a33082cd62cad220a947364bf674d4d19dd1aa"
+  },
+  "office_rendering": {
+    "renderer": "LibreOffice",
+    "source_record_sha256": "e1f4286b4fb0a559a1bc981474dcd96e9e0c0d017979f38f3b021a38c02a9659",
+    "lesson_design": {
+      "pages": 7,
+      "image_page": 3,
+      "image_pixels": [
+        604,
+        453
+      ]
+    },
+    "classroom_slides": {
+      "pages": 4,
+      "image_page": 1,
+      "image_pixels": [
+        604,
+        453
+      ]
+    }
+  },
+  "long_action_layout_probe": {
+    "source_record_sha256": "c3009c6160d4d412792238a1e6b72c91ed92d8ae777d8401eb9ed2c6a2168405",
+    "pages": 2,
+    "complete_native_action_paragraphs": [
+      3,
+      3
+    ],
+    "images_per_page": [
+      1,
+      0
+    ],
+    "backgrounds": [
+      "F7F9FD",
+      "F7F9FD"
+    ]
+  },
+  "public_copy_note": "Public deliverables use showcase branding, synthetic identity and normalized metadata. Exact public byte hashes are in artifact-audit.json."
+}

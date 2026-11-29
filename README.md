@@ -4,7 +4,7 @@
 
 AstraPrep 是我独立从零设计并搭建的个人项目。我负责需求分析、产品设计、技术架构、AI 应用开发、前后端实现、质量验证与部署，将教材、班级学情、教学活动和教学材料整合到一条完整的备课流程中。
 
-[项目说明](docs/project-overview.md) · [功能截图](docs/screenshots.md) · [成果样例](examples/README.md) · [系统架构](docs/architecture.md) · [个人贡献](docs/my-contribution.md)
+[Demo 展示](demo/README.md) · [功能截图](docs/screenshots.md) · [成果样例](examples/README.md) · [技术架构](docs/architecture.md) · [测试证据](docs/testing.md) · [公开代码](docs/public-code.md) · [个人贡献](docs/my-contribution.md)
 
 ![备课工作台，集中管理当前课次和历史备课](assets/screenshots/workbench.png)
 
@@ -57,6 +57,56 @@ AstraPrep 是我独立从零设计并搭建的个人项目。我负责需求分�
 
 更多界面见 [功能截图](docs/screenshots.md)。截图采用演示场景，并保留实际应用界面。
 
+## 核心技术架构与执行流程
+
+```mermaid
+flowchart TB
+    accTitle: AstraPrep architecture and execution flow
+    accDescr: 教师通过工作台提交备课，持久任务连接数据处理、模型规划和成果导出，并保存检查点和历史成果。
+    web[教师工作台 JavaScript / HTML / CSS]
+    api[Python WSGI API 身份校验与幂等请求]
+    jobs[持久任务编排 状态、检查点与教师确认]
+    data[教材解析、依据检索与学情快照]
+    ai[教学技能与模型适配 目标、活动与评价]
+    media[环节选图与课堂视觉]
+    export[Word / PPTX / PDF 导出]
+    db[(SQLite 状态、作业与修订)]
+    archive[(素材与成果归档)]
+    web --> api --> jobs
+    jobs --> data --> ai
+    ai --> media --> export
+    ai --> export
+    jobs <--> db
+    export --> archive
+    api --> archive
+```
+
+1. **先登记任务**。校验教师与请求指纹，生成任务 ID，将任务和作业一并写入 SQLite，再返回 HTTP 202。
+2. **形成可核对的上下文**。解析教材、冻结班级学情与适用观察，生成备课简报，等待教师确认。
+3. **生成并校验教学计划**。通过模型适配层生成目标与课堂流程，检查证据引用、时长及目标与评价关联，再由教师确认。
+4. **逐份交付材料**。保存各份正文的独立进度，在对应环节选图，将内容编译为 Word 与 PPT，并记录真实图片落点。
+5. **保留可恢复执行与历史成果**。阶段失败时保留检查点，重试复用有效结果。导出登记时检查修订，历史下载读取已登记原件。
+
+完整请求时序、状态保存与失败恢复见 [技术架构](docs/architecture.md)。
+
+## 关键工程问题与解决方案
+
+| 工程问题 | 我的解决方案 | 对应验证 |
+| --- | --- | --- |
+| 教材读取与生成耗时，刷新或重复点击容易产生重复任务 | 先落库再异步处理，教师范围内的幂等键配合请求指纹，工作台按任务查询进度 | 同键回放、内容冲突、解析阻塞时仍先返回 202 |
+| 模型可能引用不存在的教材片段 | 从已核验正文建立可选证据集合，校验引用，针对无效目标进行有界重做 | 无正文时停止无效生成，非法与跨来源片段拒收 |
+| 长链路中一份失败会拖累全部交付 | 阶段检查点与逐份正文状态独立保存，允许先取成功材料，再继续未完成部分 | 部分失败后先下载 Word，刷新重试后获取完整 ZIP |
+| 选图与最终文件容易脱节 | 将素材绑定确认环节，Word 使用唯一标题锚点，导出回执记录实际插入位置 | 检查内嵌图片 SHA、Word 环节位置、PPT 页号和署名 |
+| 换图或改稿时，旧后台结果可能迟到 | 用计划、正文和媒体修订做提交前检查，作业尝试身份阻止旧结果写入 | 并发修改返回冲突，迟到作业不覆盖当前结果 |
+| 班级观察更正会影响历史解释 | 后续任务按适用范围读取，单次备课冻结采用的观察修订 | 新备课采用更正，旧简报保持原快照 |
+| 文件生成成功不代表实际可用 | 接口、真实浏览器、Office 文件结构与渲染结果分层验证 | 历史文件同字节、原生可编辑文本、长内容分页与图片落点 |
+
+进一步的证据与复跑方式见 [测试与交付证据](docs/testing.md)。
+
+## Demo 展示入口
+
+**[进入 Demo](demo/README.md)**，按工作台、教学计划、环节选图、教案与课件的顺序浏览实际界面和可下载成果。演示视频将在该固定入口更新。
+
 ## 成果样例
 
 以《全等三角形及其性质》为例，展示教材理解、实景观察、纸片叠合与教学材料之间的连接。样例采用演示班级，文件从系统导出后整理为公开展示材料。
@@ -84,6 +134,32 @@ AstraPrep 是我独立从零设计并搭建的个人项目。我负责需求分�
 
 高层模块职责与业务流转见 [系统架构](docs/architecture.md)。
 
+## 测试与交付证据
+
+| 证据 | 已验证内容 | 查看入口 |
+| --- | --- | --- |
+| 整体集成验收，22 项通过 | 公共 WSGI 接口、Chromium 操作、恢复、换图、历史下载及真实导出文件 | [验收记录节选](evidence/integration-run.json) |
+| 本仓库公开测试，20 项通过 | 环节定位、Word/PPT 同图字节、实际位置、可编辑文本、来源与损坏文件反例 | [测试源码](tests/) · [运行日志](evidence/public-checks.txt) |
+| 公开成果逐文件核验 | Word、PPTX 与两份 PDF 的 SHA，图片 SHA、关系有效性与位置 | [可重建检查报告](evidence/artifact-audit.json) |
+| 实际课程与 Office 渲染检查 | 教案 7 页、课件 4 页，照片分别位于教案第 3 页与课件第 1 页 | [呈现检查记录](evidence/rendering-checks.json) · [成果样例](examples/README.md) |
+
+整体集成验收使用演示教师与受控模型替身，覆盖真实接口、浏览器和导出链路。公开课程样例另有实际模型生成与 LibreOffice 渲染记录。各层证据的环境、断言和范围见 [测试说明](docs/testing.md)。
+
+## 可阅读与运行的代码
+
+公开代码覆盖两个独立的工程切面，使用 Python 标准库即可运行。
+
+- [环节定位](astraprep_showcase/phase_anchors.py)，从实际应用中抽取，处理 Markdown 标题、时长、编号、代码块与定位歧义。
+- [成果文件检查](astraprep_showcase/artifact_audit.py)，将交付验收中的核验方法整理为工具，检查 DOCX/PPTX 的图片、来源和真实位置。
+- [回归测试](tests/)，同时包含公开成果实物检查与异常输入反例。
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m astraprep_showcase.artifact_audit examples/lesson-design.docx examples/classroom-slides.pptx
+```
+
+代码来源、设计边界和阅读顺序见 [公开代码说明](docs/public-code.md)。
+
 ## 我独立完成的工作
 
 - **产品从零到一**，确定用户场景、产品目标、功能结构和备课流程。
@@ -97,6 +173,6 @@ AstraPrep 是我独立从零设计并搭建的个人项目。我负责需求分�
 
 ## 关于展示内容
 
-本仓库公开产品介绍、功能截图、高层架构说明与教学成果样例，核心业务实现由作者私有管理。
+本仓库公开产品介绍、功能截图、技术架构、教学成果、独立工程组件与可复跑的验证代码。教学编排、模型提示与业务服务等核心实现由作者私有管理。
 
 作者 [TaoW265](https://github.com/TaoW265)。图片署名与来源见 [素材说明](docs/media-credits.md)。

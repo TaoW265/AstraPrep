@@ -1,0 +1,15 @@
+{
+  "record_kind": "sanitized_log_excerpt",
+  "recorded_on": "2026-11-27",
+  "scope": "WSGI API + Chromium + actual export compilation with synthetic teachers and controlled model substitutes",
+  "source_log_sha256": "6b1f493ccb91228610081e6dbb6c1f37de39a5591ed0c01073e2d72c2d7e4c5d",
+  "passed": 22,
+  "duration_seconds": 72.35,
+  "verbatim_log_excerpt": [
+    "Core Word first; same-task PPT, replace and remove, reload, and legacy capability fallback.",
+    "{\"baseline\":false,\"initialFigureSegments\":3,\"orphanConnectorOnFirstFrame\":false,\"externalRequests\":0}",
+    "Teacher login, capability, legacy fallback, held 202, first Word after failure, refresh/retry, three-file ZIP, edit and revised Word passed.",
+    "Teacher downloads Word before any observation, saves and corrects one optional observation, and starts core and enhanced jobs. Old briefing stays frozen; new briefing adopts the correction without resubmitting it. A partial task downloads its ready Word, then resumes to a three-file ZIP.",
+    "22 passed in 72.35s (0:01:12)"
+  ]
+}
