@@ -7,7 +7,7 @@
 | 记录 | 执行日期 | 结果 | 环境与范围 |
 | --- | --- | --- | --- |
 | [整体集成验收节选](../evidence/integration-run.json) | 2026-11-27 | 22 项通过，单轮 72.35 秒 | 隔离 SQLite、演示教师、公共 WSGI API、真实 Chromium、受控模型替身与实际文件编译 |
-| [公开组件测试日志](../evidence/public-checks.txt) | 2026-11-29 | 20 项通过 | 隔离 Linux 目录，Python 标准库，读取本仓库实际成果 |
+| [公开组件测试日志](../evidence/public-checks.txt) | 2026-11-29 | 36 项通过 | 隔离 Linux 目录，Python 标准库，持久任务切面与本仓库实际成果 |
 | [成果结构检查报告](../evidence/artifact-audit.json) | 2026-11-29 | Word/PPTX 内部关系有效，同一原图写入两个文件 | 可由公开代码重新生成，PDF 记录字节级哈希 |
 | [课程及呈现检查记录](../evidence/rendering-checks.json) | 2026-11-27 | 教案 7 页、课件 4 页，图片落在对应教学位置 | 实际模型生成课程，独立素材匹配与导出，LibreOffice 渲染 |
 
@@ -43,10 +43,15 @@ python3 -m unittest discover -s tests -v
 
 | 测试文件 | 测试数量 | 关键断言 |
 | --- | --- | --- |
+| [test_durable_tasks.py](../tests/test_durable_tasks.py) | 16 | 事务回滚、并发幂等与竞争领取、新进程发现、检查点、租约续期与失效、取消和旧尝试拒收 |
 | [test_phase_anchors.py](../tests/test_phase_anchors.py) | 11 | 标题格式、代码块、作用范围、时长、重复名称、乱序、重复 ID 与非法输入 |
 | [test_artifact_audit.py](../tests/test_artifact_audit.py) | 9 | 实际教案插图位置、PPT 页号、同图 SHA、原生文字、署名来源、丢图和损坏关系 |
 
 运行日志逐项列出测试名称和结果，见 [public-checks.txt](../evidence/public-checks.txt)。运行环境、源码与样例哈希见 [public-run.json](../evidence/public-run.json)。
+
+任务切面有两类直接的持久化证据。写入故障测试让作业插入主动失败，再核对任务、作业和事件均无残留。跨进程测试先提交任务，再启动新的 Python 进程读取同一 SQLite 文件，领取并完成原排队作业。
+
+另可运行 `python3 -m astraprep_showcase.durable_tasks` 查看一次失败续跑的完整事件序列。本次输出见 [task-lifecycle-demo.json](../evidence/task-lifecycle-demo.json)，状态与实际调度的对应关系见 [任务切面说明](task-lifecycle.md)。
 
 ## 公开成果的文件级证据
 

@@ -3,14 +3,16 @@
   "execution": "isolated Linux directory",
   "python": "3.12.13",
   "command": "python3 -m unittest discover -s tests -v",
-  "passed": 20,
+  "passed": 36,
   "model_calls": 0,
-  "log_sha256": "3777b5d855557a493d727036d6d811de556dff6371d1d2399a9f51b162ce6c6d",
+  "log_sha256": "de81aa81ba8563f29697459d47e111f604915579f9373f1826b27644d3928eea",
   "source_sha256": {
     "astraprep_showcase/__init__.py": "386488c77edcf464ab836784c7e5f8c867606df546e293569d7f26f312c4fabe",
     "astraprep_showcase/artifact_audit.py": "7ee212bb35aec29958582753c8632948f42c7a351d275170b8e760b7846e8673",
+    "astraprep_showcase/durable_tasks.py": "7ffbd1b7115d74ec7e92c9006ccce24c12789583655783bac419e3e9b762ae18",
     "astraprep_showcase/phase_anchors.py": "05063c1e6ed8def73fa4206078babb6c1abcf005e7e0475da9e2938ec9fbc98f",
     "tests/test_artifact_audit.py": "80dd11f78e50eb20067099989e91e1bebea7b84586bdf05ba9ed23f8da1f7bd8",
+    "tests/test_durable_tasks.py": "ffe57c067fd16f2bba67e84d428f19ef44be8ea0542ae3c7d971acd6387624bc",
     "tests/test_phase_anchors.py": "4cbb56e12f633be62a744b5c0b29ca844e9fc05d5e2afba3ab969339eba95c2e"
   },
   "production_component_provenance": {
@@ -24,5 +26,7 @@
     "examples/lesson-design.docx": "4f69b15ace57c0d1a7fd226beb8b5e698e1829b5b62c9e1ba2ba9aa3235b233d",
     "examples/lesson-design.pdf": "6dcc277778ef2b15b05ced80bcd2be82322fa7e0de92e04bc21abd677b36108f"
   },
-  "report_sha256": "b9e7f5b840cf92b2ce788a1444b06769df04f8d60667758a22145430ed6bab5f"
+  "report_sha256": "b9e7f5b840cf92b2ce788a1444b06769df04f8d60667758a22145430ed6bab5f",
+  "task_lifecycle_demo_sha256": "09f62040884535491da9fa27d8e69e5752fa513ea471127bc4e6391787b518a7",
+  "task_lifecycle_test_count": 16
 }

@@ -6,12 +6,20 @@
 
 | 文件 | 来源 | 解决的问题 |
 | --- | --- | --- |
+| [durable_tasks.py](../astraprep_showcase/durable_tasks.py) | 根据实际任务设计整理的脱敏、可运行切面 | 展示状态迁移、原子提交、幂等、检查点、租约与事件日志 |
 | [phase_anchors.py](../astraprep_showcase/phase_anchors.py) | 从实际数据处理模块原样抽取的纯函数 | 将已确认教学环节准确定位到 Markdown 标题，供教案配图使用 |
 | [artifact_audit.py](../astraprep_showcase/artifact_audit.py) | 将成果验收中的文件检查方法整理为独立工具 | 核对文件内是否真正嵌图，图片在哪里，文字与署名是否存在 |
 | [test_phase_anchors.py](../tests/test_phase_anchors.py) | 根据实际组件回归场景整理的公开测试 | 验证标题兼容、代码块忽略、重复与乱序拒绝等行为 |
 | [test_artifact_audit.py](../tests/test_artifact_audit.py) | 针对本仓库公开成果编写的可复现检查 | 对真实 Word/PPTX 样例断言，并构造丢图、越界关系和损坏 XML 反例 |
+| [test_durable_tasks.py](../tests/test_durable_tasks.py) | 针对公开任务切面编写的持久化与并发测试 | 核对提交原子性、幂等、跨进程发现、租约与失败恢复 |
 
 ## 设计思路
+
+### 接受任务意味着可以重新找到它
+
+公开状态机把请求与幂等指纹、执行作业和初始事件放进同一事务。工作器领取后持有带尝试次数的租约，成功步骤单独保存。服务重新打开数据库时，排队记录仍可被找到，过期执行保留检查点等待重试。
+
+示例的执行入口为同步 `run_one`，实际应用由服务进程内的后台线程执行。完整对应关系见 [任务状态机说明](task-lifecycle.md)。
 
 ### 图片位置必须有明确依据
 
@@ -30,6 +38,7 @@
 需要支持现代类型与字符串语法的 Python 环境。全部代码使用标准库，测试读取仓库内的演示成果，不需要账号、模型服务或应用数据库。
 
 ```bash
+python3 -m astraprep_showcase.durable_tasks
 python3 -m unittest discover -s tests -v
 python3 -m astraprep_showcase.artifact_audit examples/lesson-design.docx examples/classroom-slides.pptx examples/lesson-design.pdf examples/classroom-slides.pdf --output artifact-audit.json
 ```
@@ -39,9 +48,10 @@ python3 -m astraprep_showcase.artifact_audit examples/lesson-design.docx example
 ## 阅读顺序
 
 1. 从 [完整请求流程](architecture.md) 理解组件处于哪一步。
-2. 阅读 [环节定位函数](../astraprep_showcase/phase_anchors.py) 及其反例测试。
-3. 下载 [Word 与 PPTX](../examples/README.md)，运行文件检查器。
-4. 对照 [测试证据](testing.md)，查看接口行为与文件结果怎样相互验证。
+2. 运行 [持久任务示例](task-lifecycle.md)，对照状态、事件与重试测试。
+3. 阅读 [环节定位函数](../astraprep_showcase/phase_anchors.py) 及其反例测试。
+4. 下载 [Word 与 PPTX](../examples/README.md)，运行文件检查器。
+5. 对照 [测试证据](testing.md)，查看接口行为与文件结果怎样相互验证。
 
 教学编排、模型提示、私有接口配置和运行数据继续由作者私有管理。
 

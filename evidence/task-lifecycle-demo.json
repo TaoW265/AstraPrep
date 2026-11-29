@@ -1,0 +1,89 @@
+{
+  "task": {
+    "task_id": "prep_ba243185f7334bff89f9392eebcdf902",
+    "operation_id": "op_df5873fe6cc44bf18e19625176731146",
+    "status": "SUCCEEDED",
+    "attempt": 2,
+    "error_code": null,
+    "request": {
+      "topic": "示例课题"
+    },
+    "checkpoints": {
+      "evidence": {
+        "verified_items": 2
+      },
+      "material": {
+        "demo": true,
+        "kind": "lesson_plan"
+      }
+    },
+    "result": {
+      "message": "已复用检查点并完成示例任务"
+    }
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event": "TASK_CREATED",
+      "attempt": 1,
+      "at": 1795925368.127965,
+      "details_json": "{}"
+    },
+    {
+      "sequence": 2,
+      "event": "OPERATION_QUEUED",
+      "attempt": 1,
+      "at": 1795925368.1280322,
+      "details_json": "{}"
+    },
+    {
+      "sequence": 3,
+      "event": "OPERATION_STARTED",
+      "attempt": 1,
+      "at": 1795925368.130278,
+      "details_json": "{}"
+    },
+    {
+      "sequence": 4,
+      "event": "CHECKPOINT_SAVED",
+      "attempt": 1,
+      "at": 1795925368.1323364,
+      "details_json": "{\"checkpoint\":\"evidence\"}"
+    },
+    {
+      "sequence": 5,
+      "event": "OPERATION_FAILED",
+      "attempt": 1,
+      "at": 1795925368.1340232,
+      "details_json": "{\"error_code\":\"HANDLER_FAILED\"}"
+    },
+    {
+      "sequence": 6,
+      "event": "OPERATION_REQUEUED",
+      "attempt": 2,
+      "at": 1795925368.1360717,
+      "details_json": "{}"
+    },
+    {
+      "sequence": 7,
+      "event": "OPERATION_STARTED",
+      "attempt": 2,
+      "at": 1795925368.1380074,
+      "details_json": "{}"
+    },
+    {
+      "sequence": 8,
+      "event": "CHECKPOINT_SAVED",
+      "attempt": 2,
+      "at": 1795925368.141109,
+      "details_json": "{\"checkpoint\":\"material\"}"
+    },
+    {
+      "sequence": 9,
+      "event": "OPERATION_SUCCEEDED",
+      "attempt": 2,
+      "at": 1795925368.1427784,
+      "details_json": "{\"error_code\":null}"
+    }
+  ]
+}

@@ -7,6 +7,22 @@ test_pdfs_receive_hash_records_without_page_claims (test_artifact_audit.Artifact
 test_ppt_image_is_on_first_slide_only (test_artifact_audit.ArtifactTests.test_ppt_image_is_on_first_slide_only) ... ok
 test_relationship_cannot_escape_archive (test_artifact_audit.ArtifactTests.test_relationship_cannot_escape_archive) ... ok
 test_word_image_immediately_follows_correct_phase_heading (test_artifact_audit.ArtifactTests.test_word_image_immediately_follows_correct_phase_heading) ... ok
+test_cancelled_attempt_cannot_publish_after_retry (test_durable_tasks.DurableTaskTests.test_cancelled_attempt_cannot_publish_after_retry) ... ok
+test_canonical_idempotency_replays_without_extra_records (test_durable_tasks.DurableTaskTests.test_canonical_idempotency_replays_without_extra_records) ... ok
+test_checkpoint_is_immutable_and_duplicate_save_is_idempotent (test_durable_tasks.DurableTaskTests.test_checkpoint_is_immutable_and_duplicate_save_is_idempotent) ... ok
+test_competing_workers_claim_only_once (test_durable_tasks.DurableTaskTests.test_competing_workers_claim_only_once) ... ok
+test_concurrent_submissions_create_one_task (test_durable_tasks.DurableTaskTests.test_concurrent_submissions_create_one_task) ... ok
+test_expired_work_requires_retry_and_keeps_checkpoint (test_durable_tasks.DurableTaskTests.test_expired_work_requires_retry_and_keeps_checkpoint) ... ok
+test_handler_failure_is_safe_and_resumes_completed_work (test_durable_tasks.DurableTaskTests.test_handler_failure_is_safe_and_resumes_completed_work) ... ok
+test_heartbeat_preserves_live_execution (test_durable_tasks.DurableTaskTests.test_heartbeat_preserves_live_execution) ... ok
+test_invalid_json_request_cannot_create_records (test_durable_tasks.DurableTaskTests.test_invalid_json_request_cannot_create_records) ... ok
+test_new_process_finds_queued_task_and_completes_it (test_durable_tasks.DurableTaskTests.test_new_process_finds_queued_task_and_completes_it) ... ok
+test_operation_insert_failure_rolls_back_entire_submission (test_durable_tasks.DurableTaskTests.test_operation_insert_failure_rolls_back_entire_submission) ... ok
+test_receipt_requires_durable_task_operation_and_events (test_durable_tasks.DurableTaskTests.test_receipt_requires_durable_task_operation_and_events) ... ok
+test_retry_keeps_task_and_checkpoint_but_advances_attempt (test_durable_tasks.DurableTaskTests.test_retry_keeps_task_and_checkpoint_but_advances_attempt) ... ok
+test_same_key_with_different_content_is_conflict (test_durable_tasks.DurableTaskTests.test_same_key_with_different_content_is_conflict) ... ok
+test_success_is_terminal_and_invalid_transitions_are_rejected (test_durable_tasks.DurableTaskTests.test_success_is_terminal_and_invalid_transitions_are_rejected) ... ok
+test_teacher_scopes_idempotency_and_task_access (test_durable_tasks.DurableTaskTests.test_teacher_scopes_idempotency_and_task_access) ... ok
 test_backtick_fence_does_not_create_anchor (test_phase_anchors.PhaseAnchorTests.test_backtick_fence_does_not_create_anchor) ... ok
 test_canonical_and_legacy_heading_formats (test_phase_anchors.PhaseAnchorTests.test_canonical_and_legacy_heading_formats) ... ok
 test_duplicate_heading_is_ambiguous (test_phase_anchors.PhaseAnchorTests.test_duplicate_heading_is_ambiguous) ... ok
@@ -20,6 +36,6 @@ test_unscoped_generic_heading_does_not_match (test_phase_anchors.PhaseAnchorTest
 test_wrong_duration_is_rejected (test_phase_anchors.PhaseAnchorTests.test_wrong_duration_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.028s
+Ran 36 tests in 0.302s
 
 OK
