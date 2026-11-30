@@ -28,7 +28,11 @@ AstraPrep 是我独立从零设计并搭建的个人项目。我负责需求分�
 
 ## Demo 展示入口
 
-**[进入 Demo](demo/README.md)**，按工作台、教学计划、环节选图、教案与课件的顺序浏览实际界面和可下载成果。演示视频将在该固定入口更新。
+[![AstraPrep 演示视频，以等腰三角形课例展示完整备课流程](assets/screenshots/demo-cover.png)](https://github.com/TaoW265/AstraPrep/blob/main/demo/astraprep-demo.mp4)
+
+**[观看 / 下载演示视频 · 5 分 03 秒](https://github.com/TaoW265/AstraPrep/blob/main/demo/astraprep-demo.mp4)** · [章节索引与图文 Demo](demo/README.md) · [直接下载 MP4](https://github.com/TaoW265/AstraPrep/raw/refs/heads/main/demo/astraprep-demo.mp4)
+
+视频以《等腰三角形》的 90 分钟备课为例，展示演示班级建档、教材与学情输入、计划确认、教学材料、课件定点修订和 PPTX 下载。配套图文与可下载成果另采用《全等三角形及其性质》课例。
 
 ## 产品功能与使用流程
 

@@ -1,0 +1,18 @@
+{
+  "title": "AstraPrep · 等腰三角形备课演示",
+  "published_on": "2026-11-30",
+  "file": "astraprep-demo.mp4",
+  "sha256": "cabbc9208afc72cf339f715f7ba8cfbaa14b49d4f27683ec47498e8b8976f7d3",
+  "bytes": 76577852,
+  "duration_seconds": 303,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "video_codec": "H.264",
+  "audio_codec": "AAC",
+  "subtitles": "astraprep-demo.zh-CN.srt",
+  "subtitles_sha256": "29f9efa431568ff71f657473b7fc27c60930ec753a09697da14a34a3a08dd24a",
+  "demo_data": "模拟班级，八年级（2）班，36 人",
+  "lesson": "等腰三角形",
+  "lesson_duration_minutes": 90
+}

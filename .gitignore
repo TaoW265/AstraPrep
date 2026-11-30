@@ -15,6 +15,9 @@
 !examples/*.pptx
 !demo/
 !demo/*.md
+!demo/astraprep-demo.mp4
+!demo/astraprep-demo.zh-CN.srt
+!demo/video-info.json
 !astraprep_showcase/
 !astraprep_showcase/*.py
 !tests/
